@@ -4,6 +4,11 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width,initial-scale=1" />
   <title>Download Agrafe — macOS</title>
+  <link rel="icon" type="image/svg+xml" href="assets/agrafe-icon-app.svg" />
+  <link rel="alternate icon" type="image/png" href="assets/favicon.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Mono:wght@400;500;600&family=Noto+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <style>
     :root {
       color-scheme: light dark;
@@ -20,8 +25,8 @@
       --radius-sm: 10px;
       --radius-card: 16px;
       --radius-pill: 999px;
-      --mono: ui-monospace, "Noto Sans Mono", SFMono-Regular, Menlo, monospace;
-      --sans: -apple-system, BlinkMacSystemFont, "Noto Sans", "Segoe UI", sans-serif;
+      --mono: "Noto Sans Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+      --sans: "Noto Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
     }
     @media (prefers-color-scheme: dark) {
       :root {
@@ -66,22 +71,10 @@
       align-items: center;
       gap: 10px;
     }
-    .logo {
-      width: 30px;
-      height: 30px;
-      border-radius: 8px;
-      border: 1px solid var(--divider);
-      background: var(--surface);
-      display: grid;
-      place-items: center;
-      font-weight: 700;
-      font-size: 14px;
-      letter-spacing: -0.04em;
-    }
-    .wordmark {
-      font-size: 16px;
-      font-weight: 600;
-      letter-spacing: -0.02em;
+    .brand-logo {
+      height: 26px;
+      width: auto;
+      display: block;
     }
     .pill {
       display: inline-flex;
@@ -206,8 +199,10 @@
   <main class="shell">
     <header class="brand">
       <div class="brand-left">
-        <div class="logo">A</div>
-        <span class="wordmark">Agrafe</span>
+        <picture>
+          <source srcset="assets/agrafe-horizontal-white.svg" media="(prefers-color-scheme: dark)" />
+          <img class="brand-logo" src="assets/agrafe-horizontal-black.svg" alt="Agrafe" />
+        </picture>
       </div>
       <span class="pill" id="version-pill">macOS · v0.1.0</span>
     </header>
