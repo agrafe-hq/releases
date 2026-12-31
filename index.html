@@ -1,0 +1,281 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Download Agrafe — macOS</title>
+  <style>
+    :root {
+      color-scheme: light dark;
+      --bg: #FFFFFF;
+      --elevated: #FFFFFF;
+      --surface: #F2F2F2;
+      --hover: #E8E8E8;
+      --divider: #DCDCDC;
+      --ink: #1E1E1E;
+      --sec: #525252;
+      --ter: #767676;
+      --accent: #2348A6;
+      --accent-ink: #FFFFFF;
+      --radius-sm: 10px;
+      --radius-card: 16px;
+      --radius-pill: 999px;
+      --mono: ui-monospace, "Noto Sans Mono", SFMono-Regular, Menlo, monospace;
+      --sans: -apple-system, BlinkMacSystemFont, "Noto Sans", "Segoe UI", sans-serif;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #141414;
+        --elevated: #1E1E1E;
+        --surface: #262626;
+        --hover: #2E2E2E;
+        --divider: #333333;
+        --ink: #F2F2F2;
+        --sec: #B3B3B3;
+        --ter: #8C8C8C;
+        --accent: #7297F0;
+        --accent-ink: #0F141F;
+      }
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      min-height: 100vh;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: var(--sans);
+      display: grid;
+      place-items: center;
+      padding: 24px;
+      line-height: 1.45;
+    }
+    .shell {
+      width: 100%;
+      max-width: 580px;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .brand-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .logo {
+      width: 30px;
+      height: 30px;
+      border-radius: 8px;
+      border: 1px solid var(--divider);
+      background: var(--surface);
+      display: grid;
+      place-items: center;
+      font-weight: 700;
+      font-size: 14px;
+      letter-spacing: -0.04em;
+    }
+    .wordmark {
+      font-size: 16px;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+    }
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      height: 26px;
+      padding: 0 10px;
+      border-radius: var(--radius-pill);
+      border: 1px solid var(--divider);
+      background: var(--surface);
+      font-family: var(--mono);
+      font-size: 11px;
+      color: var(--sec);
+    }
+    .card {
+      border: 1px solid var(--divider);
+      border-radius: var(--radius-card);
+      background: var(--elevated);
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+    h1 {
+      font-size: 24px;
+      font-weight: 600;
+      letter-spacing: -0.03em;
+    }
+    .lead {
+      font-size: 14px;
+      color: var(--sec);
+    }
+    .label-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 12px;
+      color: var(--sec);
+      font-weight: 500;
+    }
+    .tag {
+      font-family: var(--mono);
+      font-size: 10.5px;
+      color: var(--accent);
+      letter-spacing: 0.02em;
+    }
+    .cmd-box {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      border: 1px solid var(--divider);
+      border-radius: var(--radius-sm);
+      background: var(--surface);
+      padding: 10px 10px 10px 14px;
+    }
+    .cmd {
+      flex: 1;
+      font-family: var(--mono);
+      font-size: 12px;
+      color: var(--ink);
+      overflow-x: auto;
+      white-space: nowrap;
+      scrollbar-width: none;
+    }
+    .cmd::-webkit-scrollbar { display: none; }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      height: 36px;
+      padding: 0 14px;
+      border-radius: var(--radius-sm);
+      font-size: 13px;
+      font-weight: 600;
+      text-decoration: none;
+      cursor: pointer;
+      border: 1px solid transparent;
+      white-space: nowrap;
+      transition: background 120ms ease, border-color 120ms ease;
+    }
+    .btn-primary {
+      background: var(--accent);
+      color: var(--accent-ink);
+      border-color: var(--accent);
+    }
+    .btn-primary:hover { filter: brightness(0.95); }
+    .btn-secondary {
+      background: var(--elevated);
+      color: var(--ink);
+      border-color: var(--divider);
+      width: 100%;
+      height: 40px;
+    }
+    .btn-secondary:hover { background: var(--surface); }
+    .divider {
+      height: 1px;
+      background: var(--divider);
+    }
+    .meta-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      font-size: 12px;
+      color: var(--ter);
+    }
+    .meta-row a {
+      color: var(--sec);
+      text-decoration: none;
+      border-bottom: 1px solid var(--divider);
+    }
+    .meta-row a:hover { color: var(--ink); border-color: var(--ink); }
+    .note {
+      font-size: 12px;
+      color: var(--ter);
+      line-height: 1.5;
+    }
+  </style>
+</head>
+<body>
+  <main class="shell">
+    <header class="brand">
+      <div class="brand-left">
+        <div class="logo">A</div>
+        <span class="wordmark">Agrafe</span>
+      </div>
+      <span class="pill" id="version-pill">macOS · v0.1.0</span>
+    </header>
+
+    <section class="card">
+      <div>
+        <h1>Install Agrafe on macOS</h1>
+        <p class="lead">Local-first business suite. Runs offline and keeps every business isolated and encrypted on your Mac.</p>
+      </div>
+
+      <div style="display:flex;flex-direction:column;gap:8px;">
+        <div class="label-row">
+          <span>Terminal install</span>
+          <span class="tag">Recommended during beta</span>
+        </div>
+        <div class="cmd-box">
+          <code class="cmd" id="install-cmd">curl -fsSL https://agrafe-hq.github.io/releases/install.sh | bash</code>
+          <button class="btn btn-primary" id="copy-btn" type="button">Copy</button>
+        </div>
+        <p class="note">Downloads the latest release, verifies SHA-256, installs to <code>/Applications</code>, and clears macOS Gatekeeper quarantine automatically.</p>
+      </div>
+
+      <div class="divider"></div>
+
+      <div style="display:flex;flex-direction:column;gap:10px;">
+        <a class="btn btn-secondary" href="https://github.com/agrafe-hq/releases/releases/latest/download/Agrafe-Launcher-macOS.dmg">
+          Download .dmg directly
+        </a>
+        <div class="meta-row">
+          <span>Direct file · SHA-256 verified</span>
+          <span style="display:flex;gap:14px;">
+            <a href="https://github.com/agrafe-hq/releases/releases/latest/download/Agrafe-Launcher-macOS.dmg.sha256">Checksum</a>
+            <a href="https://github.com/agrafe-hq/releases/releases/latest">Release notes</a>
+          </span>
+        </div>
+      </div>
+    </section>
+
+    <footer class="note" style="text-align:center;">
+      After the first install, future updates arrive automatically inside Agrafe.
+    </footer>
+  </main>
+
+  <script>
+    const copyBtn = document.getElementById('copy-btn');
+    const cmdText = document.getElementById('install-cmd').textContent.trim();
+    copyBtn.addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(cmdText);
+        copyBtn.textContent = 'Copied';
+        setTimeout(() => { copyBtn.textContent = 'Copy'; }, 1800);
+      } catch {
+        const range = document.createRange();
+        range.selectNodeContents(document.getElementById('install-cmd'));
+        const sel = window.getSelection();
+        sel.removeAllRanges();
+        sel.addRange(range);
+      }
+    });
+
+    fetch('https://api.github.com/repos/agrafe-hq/releases/releases/latest')
+      .then((r) => r.ok ? r.json() : null)
+      .then((data) => {
+        if (data && data.tag_name) {
+          document.getElementById('version-pill').textContent = 'macOS · ' + data.tag_name;
+        }
+      })
+      .catch(() => {});
+  </script>
+</body>
+</html>
