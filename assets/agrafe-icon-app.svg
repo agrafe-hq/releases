@@ -1,1 +1,15 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024.0 1024.0" role="img" aria-label="Agrafe app icon"><rect width="1024" height="1024" rx="242" fill="#111111"/><path fill="#FFFFFF" d="M161.8 0H523.6A161.8 161.8 0 0 1 685.4 161.8V261.8A161.8 161.8 0 0 1 523.6 423.6H473.6A50 50 0 0 1 473.6 323.6H523.6A61.8 61.8 0 0 0 585.4 261.8V161.8A61.8 61.8 0 0 0 523.6 100H161.8A61.8 61.8 0 0 0 100 161.8V261.8A61.8 61.8 0 0 0 161.8 323.6H211.8A50 50 0 0 1 211.8 423.6H161.8A161.8 161.8 0 0 1 0 261.8V161.8A161.8 161.8 0 0 1 161.8 0Z" transform="translate(195.6 316.4) scale(0.92337)"/></svg>
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024" role="img" aria-label="Agrafe app icon">
+  <defs>
+    <linearGradient id="agrafe-cobalt" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#2E59C6"/>
+      <stop offset="100%" stop-color="#1B3A8A"/>
+    </linearGradient>
+    <linearGradient id="agrafe-rim" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.28"/>
+      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0.04"/>
+    </linearGradient>
+  </defs>
+  <rect x="100" y="100" width="824" height="824" rx="185" fill="url(#agrafe-cobalt)"/>
+  <rect x="101.5" y="101.5" width="821" height="821" rx="183.5" fill="none" stroke="url(#agrafe-rim)" stroke-width="3"/>
+  <path fill="#FFFFFF" d="M161.8 0H523.6A161.8 161.8 0 0 1 685.4 161.8V261.8A161.8 161.8 0 0 1 523.6 423.6H473.6A50 50 0 0 1 473.6 323.6H523.6A61.8 61.8 0 0 0 585.4 261.8V161.8A61.8 61.8 0 0 0 523.6 100H161.8A61.8 61.8 0 0 0 100 161.8V261.8A61.8 61.8 0 0 0 161.8 323.6H211.8A50 50 0 0 1 211.8 423.6H161.8A161.8 161.8 0 0 1 0 261.8V161.8A161.8 161.8 0 0 1 161.8 0Z" transform="translate(257.6 354.7) scale(0.7423)"/>
+</svg>
