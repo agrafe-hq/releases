@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Agrafe — Reservations</title>
+  <style>
+    :root {
+      color-scheme: light dark;
+      --bg: #FFFFFF; --elevated: #FFFFFF; --surface: #F2F2F2; --hover: #E8E8E8;
+      --divider: #DCDCDC; --ink: #1E1E1E; --sec: #525252; --ter: #767676;
+      --accent: #2348A6; --accent-surface: #EFF3FB; --accent-border: #B8C7E8; --accent-text: #1A3780;
+      --radius-sm: 10px; --radius-card: 16px; --radius-pill: 999px;
+      --mono: ui-monospace, "Noto Sans Mono", SFMono-Regular, Menlo, monospace;
+      --sans: -apple-system, BlinkMacSystemFont, "Noto Sans", "Segoe UI", sans-serif;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #141414; --elevated: #1E1E1E; --surface: #262626; --hover: #2E2E2E;
+        --divider: #333333; --ink: #F2F2F2; --sec: #B3B3B3; --ter: #8C8C8C;
+        --accent: #7297F0; --accent-surface: #182033; --accent-border: #2B3E6B; --accent-text: #9AB5F5;
+      }
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { background: var(--bg); color: var(--ink); font-family: var(--sans); padding: 24px; line-height: 1.4; }
+    .header { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-bottom: 20px; }
+    .header-actions { display: flex; align-items: center; gap: 8px; }
+    .title-row { display: flex; align-items: center; gap: 8px; }
+    .title { font-size: 20px; font-weight: 600; letter-spacing: -0.02em; }
+    .dot { width: 6px; height: 6px; border-radius: var(--radius-pill); background: var(--accent); }
+    .subtitle { font-size: 13px; color: var(--sec); margin-top: 2px; }
+    .pill { display: inline-flex; align-items: center; height: 28px; padding: 0 10px; border-radius: var(--radius-pill); border: 1px solid var(--divider); background: var(--surface); font-family: var(--mono); font-size: 11px; color: var(--sec); white-space: nowrap; }
+    .btn { display: inline-flex; align-items: center; gap: 6px; height: 32px; padding: 0 12px; border-radius: var(--radius-sm); border: 1px solid var(--divider); background: var(--elevated); color: var(--ink); font-size: 12.5px; font-weight: 500; cursor: pointer; }
+    .btn:hover { background: var(--surface); }
+    .btn-primary { border-color: var(--accent-border); background: var(--accent-surface); color: var(--accent-text); }
+    .card { border: 1px solid var(--divider); border-radius: var(--radius-card); background: var(--elevated); overflow: hidden; }
+    table { width: 100%; border-collapse: collapse; font-size: 13px; }
+    thead th { text-align: left; font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.04em; color: var(--ter); padding: 12px 16px; border-bottom: 1px solid var(--divider); background: var(--surface); }
+    tbody td { padding: 13px 16px; border-bottom: 1px solid var(--divider); }
+    tbody tr:last-child td { border-bottom: none; }
+    .name { font-weight: 500; }
+    .meta { font-size: 11.5px; color: var(--ter); }
+    .mono { font-family: var(--mono); font-variant-numeric: tabular-nums; font-size: 12.5px; }
+    .tag { display: inline-flex; align-items: center; height: 22px; padding: 0 8px; border-radius: var(--radius-pill); border: 1px solid var(--divider); font-size: 11px; color: var(--sec); }
+    .backdrop { position: fixed; inset: 0; background: rgba(0, 0, 0, 0.25); display: none; justify-content: flex-end; z-index: 50; }
+    .backdrop.open { display: flex; }
+    .drawer { width: min(400px, 100vw); height: 100%; background: var(--elevated); border-left: 1px solid var(--divider); display: flex; flex-direction: column; }
+    .drawer-head { padding: 18px 20px; border-bottom: 1px solid var(--divider); display: flex; align-items: center; justify-content: space-between; }
+    .drawer-title { font-size: 15px; font-weight: 600; }
+    .drawer-body { padding: 20px; flex: 1; overflow-y: auto; display: flex; flex-direction: column; gap: 18px; }
+    .drawer-foot { padding: 14px 20px; border-top: 1px solid var(--divider); display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+    .field { display: flex; flex-direction: column; gap: 6px; }
+    .field-label { font-size: 12px; font-weight: 600; color: var(--ink); }
+    .field-hint { font-size: 11.5px; color: var(--ter); }
+    select { height: 36px; padding: 0 10px; border-radius: var(--radius-sm); border: 1px solid var(--divider); background: var(--elevated); color: var(--ink); font-size: 13px; }
+    select:focus { outline: none; border-color: var(--accent); }
+    .toggle-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 12px 14px; border: 1px solid var(--divider); border-radius: var(--radius-sm); background: var(--surface); }
+    .toggle-row input { width: 16px; height: 16px; accent-color: var(--accent); cursor: pointer; }
+    .note { font-size: 11.5px; color: var(--sec); padding: 10px 12px; border: 1px solid var(--divider); border-radius: var(--radius-sm); background: var(--surface); }
+    .saved-msg { font-size: 12px; color: var(--sec); }
+  </style>
+</head>
+<body>
+  <div class="header">
+    <div>
+      <div class="title-row"><h1 class="title">Reservations</h1><span class="dot"></span></div>
+      <p class="subtitle">Upcoming stays, check-ins, and room allocation timeline.</p>
+    </div>
+    <div class="header-actions">
+      <button type="button" class="btn" id="settings-btn">Settings</button>
+      <span class="pill">booking · v1.1.0</span>
+    </div>
+  </div>
+  <div class="card">
+    <table>
+      <thead>
+        <tr>
+          <th>Guest</th>
+          <th>Unit</th>
+          <th>Check-in</th>
+          <th>Check-out</th>
+          <th style="text-align:right">Total</th>
+          <th>Status</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td><div class="name">Sara Amrani</div><div class="meta">2 adults</div></td><td>Suite 201</td><td class="mono">31 Dec 2026</td><td class="mono">03 Jan 2027</td><td class="mono" style="text-align:right">45,000 DZD</td><td><span class="tag">Confirmed</span></td></tr>
+        <tr><td><div class="name">Amine Benali</div><div class="meta">1 adult</div></td><td>Room 102</td><td class="mono">31 Dec 2026</td><td class="mono">02 Jan 2027</td><td class="mono" style="text-align:right">24,000 DZD</td><td><span class="tag">Checked in</span></td></tr>
+        <tr><td><div class="name">Nadia Toumi</div><div class="meta">3 adults</div></td><td>Suite 204</td><td class="mono">02 Jan 2027</td><td class="mono">05 Jan 2027</td><td class="mono" style="text-align:right">54,000 DZD</td><td><span class="tag">Reserved</span></td></tr>
+        <tr><td><div class="name">Yacine Khelifi</div><div class="meta">2 adults</div></td><td>Room 105</td><td class="mono">04 Jan 2027</td><td class="mono">06 Jan 2027</td><td class="mono" style="text-align:right">22,000 DZD</td><td><span class="tag">Reserved</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="backdrop" id="backdrop" aria-hidden="true">
+    <aside class="drawer" role="dialog" aria-label="Reservations settings">
+      <div class="drawer-head">
+        <span class="drawer-title">Reservations settings</span>
+        <button type="button" class="btn" id="close-settings">Close</button>
+      </div>
+      <div class="drawer-body">
+        <div class="note">
+          Devices configured in the <strong>Devices</strong> page appear here by role. By default, Reservations uses your default enabled devices.
+        </div>
+        <div class="field">
+          <label class="field-label" for="slip-printer">Check-in slip printer</label>
+          <select id="slip-printer">
+            <option value="default">Default thermal printer</option>
+            <option value="none">Don't print check-in slips</option>
+          </select>
+          <span class="field-hint">Thermal printer used for quick check-in receipts.</span>
+        </div>
+        <div class="field">
+          <label class="field-label" for="folio-printer">Booking confirmation / folio printer</label>
+          <select id="folio-printer">
+            <option value="default">Default document printer</option>
+            <option value="none">Disabled</option>
+          </select>
+          <span class="field-hint">Document printer (A4) used for guest confirmations and folios.</span>
+        </div>
+        <div class="toggle-row">
+          <div>
+            <div class="field-label">Use QR / barcode scanner</div>
+            <div class="field-hint">Scan a booking code to jump straight to check-in.</div>
+          </div>
+          <input type="checkbox" id="use-scanner" checked />
+        </div>
+      </div>
+      <div class="drawer-foot">
+        <span class="saved-msg" id="saved-msg">Saved locally</span>
+        <button type="button" class="btn btn-primary" id="save-settings">Save settings</button>
+      </div>
+    </aside>
+  </div>
+
+  <script>
+    const SETTINGS_KEY = 'agrafe.plugin.settings.booking';
+    const backdrop = document.getElementById('backdrop');
+    const savedMsg = document.getElementById('saved-msg');
+    function loadSettings() {
+      try {
+        const s = JSON.parse(localStorage.getItem(SETTINGS_KEY) || '{}');
+        if (s.slipPrinter) document.getElementById('slip-printer').value = s.slipPrinter;
+        if (s.folioPrinter) document.getElementById('folio-printer').value = s.folioPrinter;
+        if (typeof s.useScanner === 'boolean') document.getElementById('use-scanner').checked = s.useScanner;
+      } catch (_) {}
+    }
+    function saveSettings() {
+      const payload = {
+        slipPrinter: document.getElementById('slip-printer').value,
+        folioPrinter: document.getElementById('folio-printer').value,
+        useScanner: document.getElementById('use-scanner').checked,
+      };
+      try { localStorage.setItem(SETTINGS_KEY, JSON.stringify(payload)); } catch (_) {}
+      savedMsg.textContent = 'Settings saved';
+      setTimeout(() => { backdrop.classList.remove('open'); backdrop.setAttribute('aria-hidden', 'true'); }, 350);
+    }
+    document.getElementById('settings-btn').addEventListener('click', () => {
+      loadSettings();
+      savedMsg.textContent = 'Saved locally';
+      backdrop.classList.add('open');
+      backdrop.setAttribute('aria-hidden', 'false');
+    });
+    document.getElementById('close-settings').addEventListener('click', () => {
+      backdrop.classList.remove('open');
+      backdrop.setAttribute('aria-hidden', 'true');
+    });
+    backdrop.addEventListener('click', (e) => { if (e.target === backdrop) { backdrop.classList.remove('open'); backdrop.setAttribute('aria-hidden', 'true'); } });
+    document.getElementById('save-settings').addEventListener('click', saveSettings);
+  </script>
+</body>
+</html>
